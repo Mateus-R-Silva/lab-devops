@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  jenkins:
+    image: jenkins/jenkins:lts                  # Imagem oficial estável
+    container_name: jenkins-master
+    privileged: true                            # Necessário para rodar Docker in Docker (DinD)
+    user: root                                  # Necessário para permissões no docker.sock e volumes
+    ports:
+      - "8080:8080"                             # Interface web do Jenkins
+      - "50000:50000"                           # Comunicação com agentes/nodes
+    volumes:
+      - ./jenkins_data:/var/jenkins_home          # Persistência de configurações e jobs
+      - /var/run/docker.sock:/var/run/docker.sock # Compartilhamento do socket do Docker host
+    restart: unless-stopped
